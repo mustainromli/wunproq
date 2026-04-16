@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WUNPROQ | World University Network for Productive Waqf</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/index.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-playfair-display@5.1.0/index.css" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wunproq: {
+                            blue: '#002B5C',
+                            dark: '#001A36',
+                            teal: '#00A79D',
+                            gold: '#D4AF37',
+                            light: '#F4F7F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 26, 54, 0.85), rgba(0, 26, 54, 0.7)), url('https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .mega-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .group:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #002B5C; border-radius: 4px; }
+        
+        /* Timeline */
+        .timeline-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: #E2E8F0; }
+        .timeline-dot { position: absolute; left: 11px; top: 0; width: 20px; height: 20px; border-radius: 50%; border: 4px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 10; }
+        
+        /* Animation classes */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased">
+
+    <!-- Top Bar -->
+    <div class="bg-wunproq-dark text-gray-300 text-xs py-2 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex gap-6">
+                <span class="flex items-center gap-2"><i data-lucide="calendar-days" class="w-3 h-3"></i> 3rd – 6th June 2026</span>
+                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3 h-3"></i> Bogor, Indonesia</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#subscribe" class="hover:text-white transition">News & Updates</a>
+                <a href="#rsvp" class="hover:text-white transition font-medium">Join the Consortium</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-wunproq-blue rounded-lg flex items-center justify-center text-white font-serif font-bold text-2xl shadow-lg">W</div>
+                    <div>
+                        <span class="block text-wunproq-blue font-bold text-xl tracking-tight leading-none">WUNPROQ</span>
+                        <span class="block text-[10px] text-gray-500 font-medium uppercase tracking-wider mt-1">World University Network for Productive Waqf</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden xl:flex items-center space-x-1">
+                    
+                    <!-- About Menu -->
+                    <div class="group relative">
+                        <button class="px-4 py-6 text-sm font-medium text-gray-700 hover:text-wunproq-blue flex items-center gap-1 transition">
+                            About <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 w-[800px] bg-white rounded-xl shadow-2xl border border-gray-100 p-6 grid grid-cols-3 gap-2 z-20">
+                            <a href="#about" onclick="switchTab('history')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="book-open" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">History</span><span class="block text-xs text-gray-500">IPB University Initiative</span></div>
+                            </a>
+                            <a href="#about" onclick="switchTab('charter')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="file-check" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">Charter</span><span class="block text-xs text-gray-500">Founding Document</span></div>
+                            </a>
+                            <a href="#about" onclick="switchTab('members')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="globe-2" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">University Members</span><span class="block text-xs text-gray-500">Founding Institutions</span></div>
+                            </a>
+                            <a href="#about" onclick="switchTab('program')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="list-checks" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">Program</span><span class="block text-xs text-gray-500">Key Activities</span></div>
+                            </a>
+                            <a href="#about" onclick="switchTab('summit')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="calendar" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">Summit Rundown</span><span class="block text-xs text-gray-500">3rd – 6th June 2026</span></div>
+                            </a>
+                            <a href="#about" onclick="switchTab('council')" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="landmark" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">Council</span><span class="block text-xs text-gray-500">Governance Structure</span></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- What We Do -->
+                    <div class="group relative">
+                        <button class="px-4 py-6 text-sm font-medium text-gray-700 hover:text-wunproq-blue flex items-center gap-1 transition">
+                            What We Do <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 w-[400px] bg-white rounded-xl shadow-2xl border border-gray-100 p-6 grid grid-cols-1 gap-2 z-20">
+                            <a href="#aims" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="target" class="w-5 h-5 text-wunproq-blue mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">WUNPROQ Aims</span><span class="block text-xs text-gray-500">Objectives & Goals</span></div>
+                            </a>
+                            <a href="#secretariat" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="building-2" class="w-5 h-5 text-wunproq-blue mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">WUNPROQ Secretariat</span><span class="block text-xs text-gray-500">Coordination Hub</span></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Partners -->
+                    <div class="group relative">
+                        <button class="px-4 py-6 text-sm font-medium text-gray-700 hover:text-wunproq-blue flex items-center gap-1 transition">
+                            Partners <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 w-[400px] bg-white rounded-xl shadow-2xl border border-gray-100 p-6 grid grid-cols-1 gap-2 z-20">
+                            <a href="#government" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="flag" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">Government</span><span class="block text-xs text-gray-500">Ministries & Regulators</span></div>
+                            </a>
+                            <a href="#partners" class="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                                <i data-lucide="handshake" class="w-5 h-5 text-wunproq-teal mt-0.5"></i>
+                                <div><span class="block text-sm font-semibold text-gray-800">External Partners</span><span class="block text-xs text-gray-500">International Organizations</span></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#mauquf" class="px-4 py-6 text-sm font-medium text-gray-700 hover:text-wunproq-blue transition">Mauquf Alaih</a>
+                    <a href="#roadmap" class="px-4 py-6 text-sm font-medium text-gray-700 hover:text-wunproq-blue transition">Roadmap</a>
+                    
+                    <a href="#rsvp" class="ml-4 bg-wunproq-teal hover:bg-[#00857d] text-white px-6 py-2.5 rounded-full font-medium transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center gap-2">
+                        RSVP / Join <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <button id="mobile-menu-btn" class="xl:hidden text-wunproq-blue p-2">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg max-h-[80vh] overflow-y-auto z-50">
+            <div class="p-4 space-y-2">
+                <div class="px-4 py-2 font-bold text-gray-900 bg-gray-50 rounded">About</div>
+                <a href="#history" class="block px-8 py-2 text-sm text-gray-600 hover:bg-gray-50">History</a>
+                <a href="#charter" class="block px-8 py-2 text-sm text-gray-600 hover:bg-gray-50">Charter</a>
+                <a href="#members" class="block px-8 py-2 text-sm text-gray-600 hover:bg-gray-50">University Members</a>
+                <a href="#program" class="block px-8 py-2 text-sm text-gray-600 hover:bg-gray-50">Program</a>
+                <a href="#summit" class="block px-8 py-2 text-sm text-gray-600 hover:bg-gray-50">Summit Rundown</a>
+                <a href="#council" class="block px-8 py-2 text-sm text-gray-600 hover:bg-gray-50">Council</a>
+                <div class="px-4 py-2 font-bold text-gray-900 bg-gray-50 rounded mt-2">Action</div>
+                <a href="#rsvp" class="block w-full text-center bg-wunproq-teal text-white py-3 rounded-lg font-bold mt-2">RSVP / Join Consortium</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white py-24 lg:py-36 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-sm font-medium mb-6 animate-fade-in-up">
+                    <span class="w-2 h-2 rounded-full bg-wunproq-teal animate-pulse"></span>
+                    Inaugural Summit • 3rd – 6th June 2026
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-serif font-bold leading-tight mb-6">
+                    Towards a Global Alliance of <span class="text-wunproq-teal">University-Based</span> Productive Waqf
+                </h1>
+                <p class="text-lg lg:text-xl text-gray-200 mb-8 leading-relaxed">
+                    WUNPROQ unites higher education institutions to co-create productive waqf models that are research-based, socially impactful, and globally scalable.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#rsvp" class="bg-wunproq-teal hover:bg-[#00857d] text-white px-8 py-3.5 rounded-lg font-bold transition shadow-lg hover:shadow-teal-500/30">
+                        Register for Summit
+                    </a>
+                    <a href="#about" class="bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white/20 px-8 py-3.5 rounded-lg font-medium transition">
+                        Explore WUNPROQ
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Countdown -->
+            <div class="mt-16 grid grid-cols-4 gap-4 max-w-lg">
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center">
+                    <div class="text-3xl font-bold font-serif" id="days">00</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-300">Days</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center">
+                    <div class="text-3xl font-bold font-serif" id="hours">00</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-300">Hours</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center">
+                    <div class="text-3xl font-bold font-serif" id="minutes">00</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-300">Mins</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl text-center">
+                    <div class="text-3xl font-bold font-serif" id="seconds">00</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-300">Secs</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 space-y-32 py-20">
+
+        <!-- SECTION: ABOUT -->
+        <section id="about" class="reveal">
+            <div class="text-center mb-12">
+                <span class="text-wunproq-teal font-bold text-sm tracking-widest uppercase">Who We Are</span>
+                <h2 class="text-3xl lg:text-4xl font-serif font-bold text-wunproq-blue mt-2">About WUNPROQ</h2>
+                <div class="w-16 h-1 bg-wunproq-gold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+                <!-- Tabs Header -->
+                <div class="flex overflow-x-auto bg-gray-50 border-b border-gray-200 no-scrollbar">
+                    <button onclick="switchTab('history')" class="tab-btn px-6 py-4 text-sm font-semibold text-wunproq-blue border-b-2 border-wunproq-teal whitespace-nowrap focus:outline-none" data-tab="history">History</button>
+                    <button onclick="switchTab('charter')" class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-wunproq-blue whitespace-nowrap focus:outline-none" data-tab="charter">Charter</button>
+                    <button onclick="switchTab('members')" class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-wunproq-blue whitespace-nowrap focus:outline-none" data-tab="members">Members</button>
+                    <button onclick="switchTab('program')" class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-wunproq-blue whitespace-nowrap focus:outline-none" data-tab="program">Program</button>
+                    <button onclick="switchTab('summit')" class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-wunproq-blue whitespace-nowrap focus:outline-none" data-tab="summit">Summit</button>
+                    <button onclick="switchTab('council')" class="tab-btn px-6 py-4 text-sm font-semibold text-gray-500 border-b-2 border-transparent hover:text-wunproq-blue whitespace-nowrap focus:outline-none" data-tab="council">Council</button>
+                </div>
+
+                <!-- Tabs Content -->
+                <div class="p-8 lg:p-12 min-h-[400px]">
+                    
+                    <!-- History -->
+                    <div id="content-history" class="tab-content animate-fade-in">
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-wunproq-blue">Initiated by IPB University</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Recognizing the absence of a dedicated global platform connecting universities working on productive waqf, IPB University (Indonesia) initiates the establishment of WUNPROQ. This aligns with the IPB University Strategic Plan 2023–2028, which designates global engagement as a key institutional priority for 2026.
+                                </p>
+                                <p class="text-gray-600 leading-relaxed">
+                                    WUNPROQ is envisioned as a multi-country collaborative platform that unites higher education institutions to champion productive waqf as an instrument for real societal change, bridging scientific knowledge with community-oriented solutions.
+                                </p>
+                            </div>
+                            <div class="relative rounded-xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop" alt="University Campus" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charter -->
+                    <div id="content-charter" class="tab-content hidden animate-fade-in">
+                        <div class="text-center max-w-3xl mx-auto mb-8">
+                            <div class="inline-block p-4 bg-wunproq-light rounded-full mb-4">
+                                <i data-lucide="scroll-text" class="w-10 h-10 text-wunproq-teal"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-wunproq-blue">Formalizing the Alliance</h3>
+                        </div>
+                        <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 space-y-6">
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-white p-2 rounded shadow-sm"><i data-lucide="pen-tool" class="w-5 h-5 text-wunproq-gold"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-wunproq-blue">Ratification</h4>
+                                    <p class="text-sm text-gray-600 mt-1">The consortium will be formally established through the signing of the WUNPROQ Charter by all prospective founding members.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-white p-2 rounded shadow-sm"><i data-lucide="map" class="w-5 h-5 text-wunproq-gold"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-wunproq-blue">Adoption of Roadmap</h4>
+                                    <p class="text-sm text-gray-600 mt-1">The charter signing will coincide with the adoption of a multi-year roadmap focusing on research, policy development, and pilot implementation.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-white p-2 rounded shadow-sm"><i data-lucide="users" class="w-5 h-5 text-wunproq-gold"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-wunproq-blue">Leadership Selection</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Election of the First Leader of WUNPROQ during the Founders Meeting.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Members -->
+                    <div id="content-members" class="tab-content hidden animate-fade-in">
+                        <h3 class="text-2xl font-bold text-wunproq-blue mb-8">Prospective Founding Members</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Member Cards -->
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">IPB University</h4>
+                                        <p class="text-xs text-gray-500">Indonesia (Host & Initiator)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Al Bukhary Int. Univ.</h4>
+                                        <p class="text-xs text-gray-500">Malaysia</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Int. Islamic Univ. Malaysia (IIUM)</h4>
+                                        <p class="text-xs text-gray-500">Malaysia</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Konya Technical Univ.</h4>
+                                        <p class="text-xs text-gray-500">Türkiye</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Al Qasimia University</h4>
+                                        <p class="text-xs text-gray-500">United Arab Emirates</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">King Abdul Aziz Univ.</h4>
+                                        <p class="text-xs text-gray-500">Saudi Arabia</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Hamad bin Khalifa Univ.</h4>
+                                        <p class="text-xs text-gray-500">Qatar</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Fatoni University</h4>
+                                        <p class="text-xs text-gray-500">Thailand</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm hover:border-wunproq-teal transition group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-wunproq-teal group-hover:text-white transition">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-wunproq-blue">Int. Islamic Univ. Islamabad</h4>
+                                        <p class="text-xs text-gray-500">Pakistan</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Program -->
+                    <div id="content-program" class="tab-content hidden animate-fade-in">
+                        <h3 class="text-2xl font-bold text-wunproq-blue mb-8">Key Program Components</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50/50 p-6 rounded-xl border border-blue-100 hover:shadow-md transition">
+                                <h4 class="font-bold text-wunproq-blue text-lg mb-2 flex items-center gap-2">A. High-Level Dialogue</h4>
+                                <p class="text-sm text-gray-600">Theme: <span class="italic">"Regulatory Framework for Waqf and Islamic Social Finance"</span></p>
+                                <p class="text-sm text-gray-600 mt-2">A policy-level forum involving government officials, regulators, and waqf authorities to discuss governance and international standard-setting.</p>
+                            </div>
+                            <div class="bg-teal-50/50 p-6 rounded-xl border border-teal-100 hover:shadow-md transition">
+                                <h4 class="font-bold text-wunproq-teal text-lg mb-2 flex items-center gap-2">B. International Conference</h4>
+                                <p class="text-sm text-gray-600">Theme: <span class="italic">"The Role of Higher Education in Productive Waqf Development"</span></p>
+                                <p class="text-sm text-gray-600 mt-2">Sessions led by universities presenting case studies, implementation models, and innovation in productive waqf management.</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-100 hover:shadow-md transition">
+                                <h4 class="font-bold text-amber-700 text-lg mb-2 flex items-center gap-2">C. Founder Meeting</h4>
+                                <p class="text-sm text-gray-600">Formalization of WUNPROQ through signing of the founding charter and adoption of its multi-year roadmap.</p>
+                            </div>
+                            <div class="bg-green-50/50 p-6 rounded-xl border border-green-100 hover:shadow-md transition">
+                                <h4 class="font-bold text-green-700 text-lg mb-2 flex items-center gap-2">D. Field Trip</h4>
+                                <p class="text-sm text-gray-600">Delegates visit the productive-waqf pilot site involving coffee agroforestry and community development (Cibulao Coffee Village & Erif Farm).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summit -->
+                    <div id="content-summit" class="tab-content hidden animate-fade-in">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-wunproq-blue">Inaugural Summit Rundown</h3>
+                            <span class="bg-wunproq-teal/10 text-wunproq-teal px-3 py-1 rounded-full text-sm font-bold">3rd – 6th June 2026</span>
+                        </div>
+                        <div class="relative border-l-2 border-gray-200 ml-4 space-y-8 pb-4">
+                            <div class="ml-6 relative">
+                                <div class="absolute -left-[33px] bg-gray-300 w-6 h-6 rounded-full border-4 border-white"></div>
+                                <h4 class="font-bold text-wunproq-blue">3rd June: Arrival & Welcome</h4>
+                                <ul class="mt-2 space-y-1 text-sm text-gray-600">
+                                    <li><span class="font-semibold">02.00 PM</span> – Arrival</li>
+                                    <li><span class="font-semibold">07.00 PM</span> – Welcome Dinner</li>
+                                </ul>
+                            </div>
+                            <div class="ml-6 relative">
+                                <div class="absolute -left-[33px] bg-wunproq-teal w-6 h-6 rounded-full border-4 border-white shadow-md"></div>
+                                <h4 class="font-bold text-wunproq-blue">4th June: Conference & Signing</h4>
+                                <ul class="mt-2 space-y-2 text-sm text-gray-600">
+                                    <li><span class="font-semibold">09:00 AM</span> – Opening (IPB Hymn & Rector Remarks)</li>
+                                    <li><span class="font-semibold">09:30 AM</span> – Keynote: Macroprudential Policies (Gov. Bank Indonesia)</li>
+                                    <li><span class="font-semibold">10:00 AM</span> – High-Level Dialogue (Ministers of RI, Saudi, Malaysia, Maldives)</li>
+                                    <li><span class="font-semibold">01:00 PM</span> – Keynote: Role in Higher Ed (Minister of Higher Ed, RI)</li>
+                                    <li><span class="font-semibold">01:30 PM</span> – Talk Show (Universities Case Studies)</li>
+                                    <li><span class="font-semibold">03:30 PM</span> – Founders Meeting & Charter Signing</li>
+                                    <li><span class="font-semibold">06:00 PM</span> – Gala Dinner & Networking</li>
+                                </ul>
+                            </div>
+                            <div class="ml-6 relative">
+                                <div class="absolute -left-[33px] bg-wunproq-gold w-6 h-6 rounded-full border-4 border-white"></div>
+                                <h4 class="font-bold text-wunproq-blue">5th June: Field Trip</h4>
+                                <ul class="mt-2 space-y-1 text-sm text-gray-600">
+                                    <li><span class="font-semibold">09:00 AM</span> – Cibulao Coffee Village Opening</li>
+                                    <li><span class="font-semibold">10:00 AM</span> – Symbolic Coffee Seed Planting</li>
+                                    <li><span class="font-semibold">01:30 PM</span> – Site Visit to Erif Farm</li>
+                                    <li><span class="font-semibold">03:00 PM</span> – Closing Remarks & Group Photo</li>
+                                </ul>
+                            </div>
+                            <div class="ml-6 relative">
+                                <div class="absolute -left-[33px] bg-gray-300 w-6 h-6 rounded-full border-4 border-white"></div>
+                                <h4 class="font-bold text-wunproq-blue">6th June: Departure</h4>
+                                <ul class="mt-2 space-y-1 text-sm text-gray-600">
+                                    <li><span class="font-semibold">08.00 AM</span> – Check-out & Departure</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Council -->
+                    <div id="content-council" class="tab-content hidden animate-fade-in">
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-wunproq-blue mb-4">WUNPROQ Council</h3>
+                                <p class="text-gray-600 mb-4">The Council serves as the governing body of the network, responsible for:</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-wunproq-teal"></i> Strategic direction of the consortium</li>
+                                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-wunproq-teal"></i> Overseeing pilot project implementation</li>
+                                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-wunproq-teal"></i> Onboarding new university members</li>
+                                </ul>
+                                <div class="bg-wunproq-blue text-white p-4 rounded-lg">
+                                    <p class="text-sm font-semibold">First Leader Selection</p>
+                                    <p class="text-xs text-gray-300 mt-1">To be elected during the Inaugural Founders Meeting.</p>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-8 border border-gray-200 text-center">
+                                <i data-lucide="landmark" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+                                <h4 class="font-bold text-xl text-gray-800">Governance Structure</h4>
+                                <p class="text-sm text-gray-500 mt-2">Based on the WUNPROQ Charter adopted on 4th June 2026.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: WHAT WE DO -->
+        <section id="whatwedo" class="reveal">
+            <div class="text-center mb-12">
+                <span class="text-wunproq-teal font-bold text-sm tracking-widest uppercase">Our Mission</span>
+                <h2 class="text-3xl lg:text-4xl font-serif font-bold text-wunproq-blue mt-2">What We Do</h2>
+                <div class="w-16 h-1 bg-wunproq-gold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Aims -->
+                <div id="aims" class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-wunproq-teal/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-wunproq-teal/10 rounded-lg flex items-center justify-center text-wunproq-teal mb-6">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-wunproq-blue mb-4">WUNPROQ Aims</h3>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 text-wunproq-blue flex items-center justify-center text-xs font-bold mt-1">1</span>
+                                <span class="text-gray-600">Organize the International Conference and Founding Meeting to formalize the WUNPROQ Consortium.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 text-wunproq-blue flex items-center justify-center text-xs font-bold mt-1">2</span>
+                                <span class="text-gray-600">Facilitate research collaboration, knowledge transfer, and best practice exchange in productive waqf.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 text-wunproq-blue flex items-center justify-center text-xs font-bold mt-1">3</span>
+                                <span class="text-gray-600">Implement productive-waqf-based community development programs supporting SDGs.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Secretariat -->
+                <div id="secretariat" class="bg-wunproq-blue p-8 rounded-2xl shadow-lg text-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center text-wunproq-gold mb-6">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">WUNPROQ Secretariat</h3>
+                        <p class="text-gray-300 mb-6 text-sm leading-relaxed">
+                            The secretariat coordinates the daily operations, membership relations, and roadmap implementation.
+                        </p>
+                        <div class="bg-white/10 p-4 rounded-lg border border-white/20 backdrop-blur-sm">
+                            <p class="text-sm font-semibold text-wunproq-gold">Hosted by:</p>
+                            <p class="font-medium">Faculty of Economics and Management (FEM)</p>
+                            <p class="text-xs text-gray-300">& Waqf and Social Fund Unit, IPB University</p>
+                        </div>
+                        <a href="#subscribe" class="inline-block mt-6 bg-white text-wunproq-blue px-6 py-2 rounded-full text-sm font-bold hover:bg-wunproq-teal hover:text-white transition">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MAUQUF ALAIH -->
+        <section id="mauquf" class="reveal">
+            <div class="bg-gray-50 rounded-3xl p-8 lg:p-16">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-wunproq-teal font-bold text-sm tracking-widest uppercase">Asset Utilization</span>
+                    <h2 class="text-3xl lg:text-4xl font-serif font-bold text-wunproq-blue mt-2">Mauquf Alaih</h2>
+                    <p class="text-gray-600 mt-4">Productive waqf introduces a forward-looking governance framework where endowed assets are managed professionally to generate recurring and measurable benefits for the public.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2071&auto=format&fit=crop" alt="Coffee Agroforestry" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent w-full p-4">
+                                <span class="text-white text-xs font-bold uppercase tracking-wide">Pilot Project</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-wunproq-blue mb-2">Cibulao Coffee Village</h3>
+                            <p class="text-sm text-gray-600">A coffee agroforestry model involving symbolic seed planting to represent the growth of waqf assets for community empowerment.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000&auto=format&fit=crop" alt="Erif Farm" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent w-full p-4">
+                                <span class="text-white text-xs font-bold uppercase tracking-wide">Pilot Project</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-wunproq-blue mb-2">Erif Farm</h3>
+                            <p class="text-sm text-gray-600">An integrated farming site visit demonstrating sustainable agricultural practices funded through waqf principles.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition group">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop" alt="Research" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent w-full p-4">
+                                <span class="text-white text-xs font-bold uppercase tracking-wide">Knowledge</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-wunproq-blue mb-2">Research & Education</h3>
+                            <p class="text-sm text-gray-600">Translating scientific knowledge into community-oriented solutions for poverty alleviation, food security, and clean water access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PARTNERS -->
+        <section id="partners" class="reveal">
+            <div class="text-center mb-12">
+                <span class="text-wunproq-teal font-bold text-sm tracking-widest uppercase">Collaboration</span>
+                <h2 class="text-3xl lg:text-4xl font-serif font-bold text-wunproq-blue mt-2">Partners</h2>
+                <div class="w-16 h-1 bg-wunproq-gold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Government -->
+                <div id="government" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-wunproq-blue mb-6 flex items-center gap-2">
+                        <i data-lucide="flag" class="text-wunproq-gold"></i> Government & Regulators
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-6">High-level dialogue involving government officials and regulators to discuss governance in Islamic Social Finance.</p>
+                    
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-wunproq-blue shadow-sm"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Minister of Religion, Republic of Indonesia</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-wunproq-blue shadow-sm"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                            <span class="text-sm font-medium text-gray-700">General Authority of Awqaf, Saudi Arabia</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-wunproq-blue shadow-sm"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                            <span class="text-sm font-medium text-gray-700">JAKIM (Malaysia) & Min. of Islamic Affairs (Maldives)</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-wunproq-blue shadow-sm"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                            <span class="text-sm font-medium text-gray-700">Governor of Bank Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-wunproq-blue mb-6 flex items-center gap-2">
+                        <i data-lucide="globe" class="text-wunproq-teal"></i> External Partners
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-6">We collaborate with international organizations and stakeholders to ensure the scalability of our productive waqf models.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+                            <i data-lucide="network" class="w-6 h-6 text-gray-400 mx-auto mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-600 block">International Orgs</span>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+                            <i data-lucide="hand-coins" class="w-6 h-6 text-gray-400 mx-auto mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-600 block">Social Finance Bodies</span>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+                            <i data-lucide="leaf" class="w-6 h-6 text-gray-400 mx-auto mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-600 block">Environmental NGOs</span>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center border border-gray-100">
+                            <i data-lucide="building" class="w-6 h-6 text-gray-400 mx-auto mb-2"></i>
+                            <span class="text-xs font-semibold text-gray-600 block">Agroforestry Partners</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <p class="text-xs text-gray-400">Partnerships will be formalized during the Founding Meeting.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ROADMAP -->
+        <section id="roadmap" class="reveal">
+            <div class="text-center mb-12">
+                <span class="text-wunproq-teal font-bold text-sm tracking-widest uppercase">The Journey</span>
+                <h2 class="text-3xl lg:text-4xl font-serif font-bold text-wunproq-blue mt-2">WUNPROQ Roadmap</h2>
+                <div class="w-16 h-1 bg-wunproq-gold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+                
+                <!-- Phase 1 -->
+                <div class="relative pl-16 py-4">
+                    <div class="timeline-dot bg-gray-300"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="font-bold text-gray-500 text-sm mb-1">Phase 1: Foundation</h4>
+                        <h3 class="font-bold text-xl text-wunproq-blue">Concept & Preparation</h3>
+                        <p class="text-sm text-gray-600 mt-2">Initiated by IPB University. Strategic alignment with IPB Strategic Plan 2023-2028. Identification of founding members.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative pl-16 py-4">
+                    <div class="timeline-dot bg-wunproq-teal shadow-[0_0_0_4px_rgba(0,167,157,0.2)]"></div>
+                    <div class="bg-wunproq-blue text-white p-6 rounded-xl shadow-lg border border-wunproq-dark transform hover:-translate-y-1 transition">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-wunproq-gold text-sm">Phase 2: Launch (June 2026)</h4>
+                            <span class="bg-white/20 px-2 py-1 rounded text-xs">Current Phase</span>
+                        </div>
+                        <h3 class="font-bold text-xl">Inaugural Summit & Charter Signing</h3>
+                        <p class="text-sm text-gray-200 mt-2">Formal establishment of the consortium. Signing of the charter. Launch of the productive waqf pilot project in agriculture.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="relative pl-16 py-4">
+                    <div class="timeline-dot bg-wunproq-gold"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="font-bold text-wunproq-gold text-sm mb-1">Phase 3: Expansion</h4>
+                        <h3 class="font-bold text-xl text-wunproq-blue">Implementation & Research</h3>
+                        <p class="text-sm text-gray-600 mt-2">Joint research, publications, and collaborative community empowerment projects. Scaling pilot projects to other member countries.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="relative pl-16 py-4">
+                    <div class="timeline-dot bg-gray-300"></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="font-bold text-gray-500 text-sm mb-1">Phase 4: Global Impact</h4>
+                        <h3 class="font-bold text-xl text-wunproq-blue">Sustainable Ecosystem</h3>
+                        <p class="text-sm text-gray-600 mt-2">Building a new international ecosystem of productive waqf that benefits future generations and contributes to global prosperity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: RSVP & SUBSCRIBE -->
+        <section id="rsvp" class="reveal">
+            <div class="grid lg:grid-cols-5 gap-8">
+                
+                <!-- RSVP Form -->
+                <div class="lg:col-span-3 bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-wunproq-teal/10 rounded-full flex items-center justify-center text-wunproq-teal">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-wunproq-blue">RSVP for Inauguration</h3>
+                            <p class="text-xs text-gray-500">Join us in Bogor, 3rd - 6th June 2026</p>
+                        </div>
+                    </div>
+                    
+                    <form class="space-y-5" onsubmit="event.preventDefault(); alert('Thank you for your interest. The committee will contact you shortly.');">
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Full Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-wunproq-teal outline-none" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Institution</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-wunproq-teal outline-none" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-wunproq-teal outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Role</label>
+                            <select class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-wunproq-teal outline-none">
+                                <option>University Delegate</option>
+                                <option>Government Official</option>
+                                <option>Student Representative</option>
+                                <option>Media</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-wunproq-blue hover:bg-wunproq-dark text-white font-bold py-3.5 rounded-lg transition shadow-lg">
+                            Submit RSVP
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Subscribe Box -->
+                <div id="subscribe" class="lg:col-span-2 bg-wunproq-teal p-8 rounded-2xl shadow-xl text-white flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white opacity-10 rounded-full blur-xl"></div>
+                    <div class="relative z-10">
+                        <i data-lucide="mail-open" class="w-10 h-10 mb-4 opacity-80"></i>
+                        <h3 class="text-2xl font-serif font-bold mb-2">Stay Updated</h3>
+                        <p class="text-white/80 text-sm mb-6">Receive updates on the WUNPROQ consortium, research publications, and event news.</p>
+                        
+                        <form class="space-y-3" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                            <input type="text" placeholder="Name" class="w-full px-4 py-3 rounded-lg text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-white outline-none" required>
+                            <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-lg text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-white outline-none" required>
+                            <button type="submit" class="w-full bg-wunproq-dark hover:bg-black text-white font-bold py-3 rounded-lg transition">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-wunproq-dark text-gray-400 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12 border-b border-gray-800 pb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 bg-white rounded flex items-center justify-center text-wunproq-blue font-serif font-bold">W</div>
+                        <span class="text-white font-bold text-lg">WUNPROQ</span>
+                    </a>
+                    <p class="text-sm leading-relaxed max-w-md">
+                        World University Network for Productive Waqf.<br>
+                        Secretariat: Faculty of Economics and Management, IPB University, Bogor, Indonesia.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-white transition">About WUNPROQ</a></li>
+                        <li><a href="#whatwedo" class="hover:text-white transition">Our Programs</a></li>
+                        <li><a href="#mauquf" class="hover:text-white transition">Mauquf Alaih</a></li>
+                        <li><a href="#roadmap" class="hover:text-white transition">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#rsvp" class="hover:text-white transition">RSVP / Join</a></li>
+                        <li><a href="#subscribe" class="hover:text-white transition">Subscribe</a></li>
+                        <li><a href="#" class="hover:text-white transition">LinkedIn</a></li>
+                        <li><a href="#" class="hover:text-white transition">Twitter / X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 World University Network for Productive Waqf. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Countdown Timer
+        const targetDate = new Date('June 3, 2026 09:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').innerHTML = '00';
+                document.getElementById('hours').innerHTML = '00';
+                document.getElementById('minutes').innerHTML = '00';
+                document.getElementById('seconds').innerHTML = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerHTML = String(days).padStart(2, '0');
+            document.getElementById('hours').innerHTML = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerHTML = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show target content
+            const target = document.getElementById('content-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-wunproq-blue', 'border-wunproq-teal');
+                btn.classList.add('text-gray-500', 'border-transparent');
+            });
+
+            // Highlight active button
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-500', 'border-transparent');
+                activeBtn.classList.add('text-wunproq-blue', 'border-wunproq-teal');
+            }
+        }
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
